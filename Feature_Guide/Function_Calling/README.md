@@ -167,7 +167,6 @@ First, let's start Triton SDK container:
 docker run --rm -it --net host --shm-size=2g \
     --ulimit memlock=-1 --ulimit stack=67108864 --gpus all \
     -v /path/to/tutorials/:/tutorials \
-    -v /path/to/tutorials/repo:/tutorials \
     nvcr.io/nvidia/tritonserver:<xx.yy>-py3-sdk
 ```
 
@@ -181,7 +180,7 @@ pip install pydantic yfinance
 Run the provided [`client.py`](./artifacts/client.py) as follows:
 
 ```bash
-python3 /tutorials/AI_Agents_Guide/Function_Calling/artifacts/client.py --prompt "Tell me about Rivian. Include current stock price in your final response." -o 200
+python3 /tutorials/Feature_Guide/Function_Calling/artifacts/client.py --prompt "Tell me about Rivian. Include current stock price in your final response." -o 200
 ```
 
 You should expect to see a response similar to:
@@ -194,7 +193,7 @@ RESPONSE: Rivian, with its current stock price of <CURRENT STOCK PRICE>, <NEWS S
 
 To see what tools were "called" by our LLM, simply add `verbose` flag as follows:
 ```bash
-python3 /tutorials/AI_Agents_Guide/Function_Calling/artifacts/client.py --prompt "Tell me about Rivian. Include current stock price in your final response." -o 200 --verbose
+python3 /tutorials/Feature_Guide/Function_Calling/artifacts/client.py --prompt "Tell me about Rivian. Include current stock price in your final response." -o 200 --verbose
 ```
 
 This will show the step-by-step process of function calling, including:
@@ -256,7 +255,7 @@ However, there may be instances where the output deviates from this
 required schema. For example, consider the following prompt execution:
 
 ```bash
-python3 /tutorials/AI_Agents_Guide/Function_Calling/artifacts/client.py --prompt "How Rivian is doing?" -o 500 --verbose
+python3 /tutorials/Feature_Guide/Function_Calling/artifacts/client.py --prompt "How Rivian is doing?" -o 500 --verbose
 ```
 This execution may fail with an invalid JSON format error. The verbose
 output will reveal that the final LLM response contained plain text
