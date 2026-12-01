@@ -128,7 +128,7 @@ Please, refer to [`client.py`](./artifacts/client.py) for full `prompt`
 composition logic.
 
 ```bash
-python3 /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/client.py --prompt "Give me information about Harry Potter and the Order of Phoenix" -o 200 --use-system-prompt
+python3 /tutorials/Feature_Guide/Constrained_Decoding/artifacts/client.py --prompt "Give me information about Harry Potter and the Order of Phoenix" -o 200 --use-system-prompt
 ```
 You should expect the following response:
 
@@ -184,7 +184,7 @@ prompt += "Here's the json schema you must adhere to:\n<schema>\n{schema}\n</sch
 Let's try it out:
 
 ```bash
-python3 /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/client.py --prompt "Give me information about Harry Potter and the Order of Phoenix" -o 200 --use-system-prompt --use-schema
+python3 /tutorials/Feature_Guide/Constrained_Decoding/artifacts/client.py --prompt "Give me information about Harry Potter and the Order of Phoenix" -o 200 --use-system-prompt --use-schema
 ```
 You should expect the following response:
 
@@ -440,7 +440,7 @@ in [`artifacts/utils.py`](./artifacts/utils.py). Make sure you've copied it into
 
 ```bash
 mkdir -p inflight_batcher_llm/tensorrt_llm/1/lib
-cp /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/utils.py inflight_batcher_llm/tensorrt_llm/1/lib/
+cp /tutorials/Feature_Guide/Constrained_Decoding/artifacts/utils.py inflight_batcher_llm/tensorrt_llm/1/lib/
 ```
 Finally, let's install all required libraries:
 
@@ -507,7 +507,6 @@ First, let's start Triton SDK container:
 docker run --rm -it --net host --shm-size=2g \
     --ulimit memlock=-1 --ulimit stack=67108864 --gpus all \
     -v /path/to/tutorials/:/tutorials \
-    -v /path/to/tutorials/repo:/tutorials \
     nvcr.io/nvidia/tritonserver:<xx.yy>-py3-sdk
 ```
 
@@ -522,7 +521,7 @@ pip install pydantic
 
 Let's first send a standard request, without enforcing the JSON answer format:
 ```bash
-python3 /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100
+python3 /tutorials/Feature_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100
 ```
 
 You should expect the following response:
@@ -534,7 +533,7 @@ Who is Harry Potter? Harry Potter is a fictional character in a series of fantas
 Now, let's specify `logits_post_processor_name`  in our request:
 
 ```bash
-python3 /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100 --logits-post-processor-name "lmfe"
+python3 /tutorials/Feature_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100 --logits-post-processor-name "lmfe"
 ```
 
 This time, the expected response looks like:
@@ -640,7 +639,6 @@ First, let's start Triton SDK container:
 docker run --rm -it --net host --shm-size=2g \
     --ulimit memlock=-1 --ulimit stack=67108864 --gpus all \
     -v /path/to/tutorials/:/tutorials \
-    -v /path/to/tutorials/repo:/tutorials \
     nvcr.io/nvidia/tritonserver:<xx.yy>-py3-sdk
 ```
 
@@ -655,7 +653,7 @@ pip install pydantic
 
 Let's first send a standard request, without enforcing the JSON answer format:
 ```bash
-python3 /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100
+python3 /tutorials/Feature_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100
 ```
 
 You should expect the following response:
@@ -667,7 +665,7 @@ Who is Harry Potter? Harry Potter is a fictional character in a series of fantas
 Now, let's specify `logits_post_processor_name`  in our request:
 
 ```bash
-python3 /tutorials/AI_Agents_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100 --logits-post-processor-name "outlines"
+python3 /tutorials/Feature_Guide/Constrained_Decoding/artifacts/client.py --prompt "Who is Harry Potter?" -o 100 --logits-post-processor-name "outlines"
 ```
 
 This time, the expected response looks like:
