@@ -1,0 +1,4 @@
+{
+  "release_blue": [{"input": 17, "expected": 117}],
+  "release_green": [{"input": 17, "expected": 217}]
+}
