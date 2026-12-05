@@ -36,9 +36,10 @@ import tempfile
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from unittest.mock import patch
 
 from make_repository import build_repository
-from rollout import Client, route_bytes
+from rollout import Client, route_bytes, run, verify
 
 HERE = Path(__file__).resolve().parent
 CASES = HERE / "cases.json"
@@ -164,6 +165,28 @@ def exercise(repository, output):
         assert (repository / "service/config.pbtxt").read_bytes() == original
         phases["recovery"] = green_activity(first_log)
 
+        verified = set()
+
+        def reject_public_green(client, model, cases):
+            if model == "service" and client.live_target() == "release_green":
+                assert "release_green" in verified
+                cases = broken["release_green"]
+            verify(client, model, cases)
+            verified.add(model)
+
+        with patch("rollout.verify", reject_public_green):
+            try:
+                run("promote", repository, url, CASES, "release_green")
+            except ValueError as error:
+                assert str(error).startswith("service: expected 218, got 217")
+            else:
+                raise AssertionError("The public reference mismatch was accepted")
+        restored = client.infer("service", 17)
+        assert client.live_target() == "release_blue" and restored == 117
+        assert not pending.exists()
+        assert (repository / "service/config.pbtxt").read_bytes() == original
+        phases["automatic_rollback"] = green_activity(first_log)
+
         promoted = cli(url, CASES, "promote", "release_green")
         assert promoted["changed"] and promoted["active"] == "release_green"
         after = client.infer("service", 17)
@@ -194,6 +217,7 @@ def exercise(repository, output):
         "after": after,
         "after_restart": restarted,
         "rejected_private_case": True,
+        "after_automatic_rollback": restored,
         "cumulative_green_activity": phases,
         "repeated_change": repeated["changed"],
         "green_loads_in_first_process": phases["first_process_exit"]["loads"],
