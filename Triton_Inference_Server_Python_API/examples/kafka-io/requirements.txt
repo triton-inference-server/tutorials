@@ -3,7 +3,7 @@ confluent_kafka==2.5.0
 gcn-kafka==0.3.3
 jsonschema==4.23.0
 pandas==2.2.2
-ray==2.56.1
-ray[serve]==2.56.1
+ray==2.57.0
+ray[serve]==2.57.0
 transformers==5.20.2
 tritonclient==2.69.0
