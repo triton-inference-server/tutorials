@@ -70,7 +70,7 @@ This repository contains the following resources:
 * [Conceptual Guide](./Conceptual_Guide/): This guide focuses on building a conceptual understanding of the general challenges faced whilst building inference infrastructure and how to best tackle these challenges with Triton Inference Server.
 * [Quick Deploy](#quick-deploy): These are a set of guides about deploying a model from your preferred framework to the Triton Inference Server. These guides assume a basic understanding of the Triton Inference Server. It is recommended to review the getting started material for a complete understanding.
 * [HuggingFace Guide](./HuggingFace/): The focus of this guide is to walk the user through different methods in which a HuggingFace model can be deployed using the Triton Inference Server.
-* [Feature Guides](./Feature_Guide/): This folder is meant to house Triton's feature-specific examples.
+* [Feature Guides](./Feature_Guide/): This folder is meant to house Triton's feature-specific examples. See [Switch a serving ensemble to a prewarmed release](./Feature_Guide/Stable_Ensemble_Rollout/README.md).
 * [Migration Guide](./Migration_Guide/migration_guide.md): Migrating from an existing solution to Triton Inference Server? Get an understanding of the general architecture that might best fit your use case.
 * [Build Guide](./Build_Guide/): Community examples for building the Triton Inference Server from source for a specific platform (e.g. RHEL / manylinux). These are not officially supported build paths.
 
